@@ -9,6 +9,7 @@ public class GeologicalLayerController : MonoBehaviour
 
     private Vector3[] originalLocalPositions;
     private bool isSeparated;
+    private bool isAnimating;
 
     private void Awake()
     {
@@ -51,16 +52,22 @@ public class GeologicalLayerController : MonoBehaviour
     public void ToggleSeparation()
     {
         isSeparated = !isSeparated;
+        isAnimating = true;
     }
 
     public void ResetLayers()
     {
         isSeparated = false;
+        isAnimating = true;
     }
 
     private void AnimateLayers()
     {
+        if (!isAnimating)
+            return;
+
         float middleIndex = (geologicalLayers.Length - 1) * 0.5f;
+        bool settled = true;
 
         for (int i = 0; i < geologicalLayers.Length; i++)
         {
@@ -77,6 +84,14 @@ public class GeologicalLayerController : MonoBehaviour
                 targetPosition,
                 Time.deltaTime * movementSpeed
             );
+
+            if ((geologicalLayers[i].localPosition - targetPosition).sqrMagnitude > 0.0004f)
+                settled = false;
         }
+
+        // Stop touching the layers once the transition finishes, so the
+        // TransformInspector (B/V/N/M/Z/X) can move them freely afterwards.
+        if (settled)
+            isAnimating = false;
     }
 }
