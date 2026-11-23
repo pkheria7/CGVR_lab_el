@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fda9baa9fe7e479e816da3d1bfa7198, type: 3}
+  m_Name: Eruption_Medium
+  m_EditorClassIdentifier: VolcanoScope.Runtime::VolcanoScope.Config.EruptionProfile
+  level: 1
+  parameters:
+    name: Medium
+    precursorEnd: 30
+    tremorFirst: 5
+    tremorIntervalMin: 12
+    tremorIntervalMax: 20
+    tremorMagnitude: 4.5
+    ashStart: 35
+    ashRamp: 40
+    ashMax: 0.8
+    lavaStart: 45
+    lavaSpeed: 3
+    lavaHalfWidth: 25
+    pyroEnabled: 1
+    pyroStart: 130
+    pyroSpeed: 14
+    pyroReach: 600
+    pyroHalfAngleDeg: 25
+    pyroDecayTau: 15
+    plumeMultiplier: 1
+    particleMultiplier: 1

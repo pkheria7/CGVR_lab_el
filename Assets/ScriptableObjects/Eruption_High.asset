@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fda9baa9fe7e479e816da3d1bfa7198, type: 3}
+  m_Name: Eruption_High
+  m_EditorClassIdentifier: VolcanoScope.Runtime::VolcanoScope.Config.EruptionProfile
+  level: 2
+  parameters:
+    name: High
+    precursorEnd: 30
+    tremorFirst: 5
+    tremorIntervalMin: 10
+    tremorIntervalMax: 16
+    tremorMagnitude: 5.3
+    ashStart: 32
+    ashRamp: 30
+    ashMax: 1
+    lavaStart: 40
+    lavaSpeed: 4.5
+    lavaHalfWidth: 28
+    pyroEnabled: 1
+    pyroStart: 100
+    pyroSpeed: 14
+    pyroReach: 700
+    pyroHalfAngleDeg: 25
+    pyroDecayTau: 15
+    plumeMultiplier: 1.6
+    particleMultiplier: 1.4

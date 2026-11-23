@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 178b99a7cb80e4aceb19a5a899198235, type: 3}
+  m_Name: MaterialLibrary
+  m_EditorClassIdentifier: VolcanoScope.Runtime::VolcanoScope.Core.MaterialLibrary
+  wall: {fileID: 2100000, guid: 2555640105e9e4f25aee9181d544c586, type: 2}
+  roof: {fileID: 2100000, guid: 4ee78b2ee3b5e47148b6eae3692ca8fa, type: 2}
+  window: {fileID: 2100000, guid: fa10c6ce4e33f49c5a26f574ebe21d99, type: 2}
+  trim: {fileID: 2100000, guid: be5eb82d15f0b489b9d1f76e117229dd, type: 2}
+  concrete: {fileID: 2100000, guid: 7a0b1891735e24c95b5b2c01cc5f7a2b, type: 2}
+  rubble: {fileID: 2100000, guid: 1c0c28c55d229487eb9152ead85b303d, type: 2}
+  outline: {fileID: 2100000, guid: 2f4157a614a65484fb3034bce54d2779, type: 2}
+  ground: {fileID: 2100000, guid: 99e4ceed62c1b48459b2261e5d3ecd5d, type: 2}
+  rock: {fileID: 2100000, guid: d817bef5620c84a6db484453b17f4102, type: 2}
+  road: {fileID: 2100000, guid: dd0b69a31d55243b08309d1f00e4150f, type: 2}
+  water: {fileID: 2100000, guid: 6a027f7141c884aa39fa176917af3fff, type: 2}
+  bridge: {fileID: 2100000, guid: c093119b70f4e409e8268b82b5c13ab5, type: 2}
+  barrier: {fileID: 2100000, guid: e0ca2a1077ab947fa85863bf94be08a4, type: 2}
+  tree: {fileID: 2100000, guid: 1590f368cf40e4bb08bac3ade8bbcfd8, type: 2}
+  streetLight: {fileID: 2100000, guid: c9797ced64872441cb41099c3e2eb113, type: 2}
+  lamp: {fileID: 2100000, guid: 1bd5d42f0ec1641689498d47449ec6ee, type: 2}
+  shelter: {fileID: 2100000, guid: 39759154942614285a1de20dd54d0a52, type: 2}
+  shelterClosed: {fileID: 2100000, guid: ac58cbe8f73de4cda87e07e07a713eb6, type: 2}
+  flagOpen: {fileID: 2100000, guid: 2eb3c5eb12a2c481689bc4ac3c1e669f, type: 2}
+  flagClosed: {fileID: 2100000, guid: d3422c081b7004bdf927282dcdfa4ebd, type: 2}
+  sky: {fileID: 2100000, guid: 77f486fd402fe4c99854498c334924b7, type: 2}
+  lava: {fileID: 2100000, guid: dcc69d039af2941b1be9a4404067255a, type: 2}
+  craterLava: {fileID: 2100000, guid: ae7dd065a85ee4aa2ad7252ed2ac9d58, type: 2}
+  magma: {fileID: 2100000, guid: b5da21059bd9346f58322f04b7cfdb47, type: 2}
+  smoke: {fileID: 2100000, guid: 13db40a2d04d244e392bd55ad6d1c5ee, type: 2}
+  ember: {fileID: 2100000, guid: 3b559558385b24432a12b5ccf614810a, type: 2}
+  ash: {fileID: 2100000, guid: ea2b9f1eea6834a718f310bf6651496f, type: 2}
+  pyroCloud: {fileID: 2100000, guid: a21570c73c20e4223b822bf20aa33e52, type: 2}
+  pyroRing: {fileID: 2100000, guid: 516226c6e7588494cb6a4f2ddf394ffb, type: 2}
+  dust: {fileID: 2100000, guid: 2ceade7661c9141e0a90a0e7f74f84b9, type: 2}
+  hazardArrow: {fileID: 2100000, guid: 907fce8c0e189427fa0a837628fce9c3, type: 2}
+  route: {fileID: 2100000, guid: f8698bc28fd72446db2d7c345069e6ad, type: 2}
+  routeClosed: {fileID: 2100000, guid: 142817939b6dc4853b39c2cbbf90654e, type: 2}
+  residentStatus:
+  - {fileID: 2100000, guid: e7e2f0a2629004d508027fea148a7054, type: 2}
+  - {fileID: 2100000, guid: 93fccf4bf1a8e46ce9ce6dc1b94b4f35, type: 2}
+  - {fileID: 2100000, guid: f17c45d4e69fa489ea354284a949007d, type: 2}
+  - {fileID: 2100000, guid: 6cd066d72168e45c6861e353ffa9570e, type: 2}
+  - {fileID: 2100000, guid: 7a3997ccdfddf4b07890c12774c38d7e, type: 2}
+  residentMesh: {fileID: 4300000, guid: 47a2db6cd12c84ee796db772758fc42f, type: 2}
+  treeMeshes:
+  - {fileID: 4300000, guid: 8cb327339594642eb8132aeaaad67653, type: 2}
+  - {fileID: 4300000, guid: 1dec8ad482eca428fa7af87d81139ec4, type: 2}
+  - {fileID: 4300000, guid: 7092136b9601f49998bac922b6ba06d2, type: 2}
+  streetLightMesh: {fileID: 4300000, guid: d374f693ca9084d9e934632139b8259a, type: 2}
+  lampMesh: {fileID: 4300000, guid: 41100a3802c5f474eb3b160c8ba07d06, type: 2}
+  debrisMesh: {fileID: 4300000, guid: 2018bc95efeab484eaefd06cef047806, type: 2}

@@ -1,0 +1,201 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Theme.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <!-- Top bar -->
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:VisualElement class="brand">
+                <ui:Label text="VolcanoScope" class="brand-title" />
+                <ui:Label text="Visualizing Volcanic Hazards. Understanding Disaster Preparedness." class="brand-tagline" />
+            </ui:VisualElement>
+            <ui:VisualElement class="top-actions">
+                <ui:Label name="top-status" text="S1 · Medium · T = 0.0 s" class="top-status" />
+                <ui:Button name="btn-compare" text="Compare (C)" class="btn btn-ghost" />
+                <ui:Button name="btn-help" text="Help (F1)" class="btn btn-ghost" />
+                <ui:Button name="btn-hide" text="Hide UI (H)" class="btn btn-ghost" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Left dock: controls -->
+        <ui:VisualElement name="left-dock" class="dock left-dock">
+            <ui:VisualElement class="dock-header">
+                <ui:Label text="CONTROLS" class="dock-title" />
+                <ui:Button name="left-collapse" text="‹" class="collapse-btn" />
+            </ui:VisualElement>
+            <ui:ScrollView name="left-body" class="dock-body">
+                <ui:VisualElement class="card">
+                    <ui:Label text="Scenario" class="card-title" />
+                    <ui:VisualElement name="scenario-seg" class="segmented">
+                        <ui:Button name="sc-0" text="S1" class="seg" />
+                        <ui:Button name="sc-1" text="S2" class="seg" />
+                        <ui:Button name="sc-2" text="S3" class="seg" />
+                    </ui:VisualElement>
+                    <ui:Label name="scenario-title" text="Limited Preparedness" class="emph" />
+                    <ui:Label name="scenario-desc" text="" class="muted wrap" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Simulation" class="card-title" />
+                    <ui:VisualElement class="row">
+                        <ui:Button name="btn-play" text="Start" class="btn btn-primary grow" />
+                        <ui:Button name="btn-reset" text="Reset" class="btn grow" />
+                    </ui:VisualElement>
+                    <ui:Label text="Speed" class="label-small" />
+                    <ui:VisualElement name="speed-seg" class="segmented">
+                        <ui:Button name="sp-1" text="1×" class="seg" />
+                        <ui:Button name="sp-2" text="2×" class="seg" />
+                        <ui:Button name="sp-4" text="4×" class="seg" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Eruption intensity" class="card-title" />
+                    <ui:SliderInt name="intensity-slider" low-value="0" high-value="2" value="1" class="slider" />
+                    <ui:VisualElement class="row ticks">
+                        <ui:Label text="Low" class="tick" />
+                        <ui:Label text="Medium" class="tick tick-mid" />
+                        <ui:Label text="High" class="tick tick-end" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Button name="btn-int-down" text="− Decrease" class="btn grow" />
+                        <ui:Button name="btn-int-up" text="+ Increase" class="btn grow" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Hazards" class="card-title" />
+                    <ui:Toggle name="hz-0" label="Ashfall" value="true" class="toggle" />
+                    <ui:Toggle name="hz-1" label="Lava flow" value="true" class="toggle" />
+                    <ui:Toggle name="hz-2" label="Pyroclastic flow" value="true" class="toggle" />
+                    <ui:Toggle name="hz-3" label="Tremors" value="true" class="toggle" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="View" class="card-title" />
+                    <ui:VisualElement name="view-seg" class="segmented">
+                        <ui:Button name="view-ext" text="Exterior" class="seg" />
+                        <ui:Button name="view-cut" text="Cutaway" class="seg" />
+                    </ui:VisualElement>
+                    <ui:Label text="Quality" class="label-small" />
+                    <ui:VisualElement name="quality-seg" class="segmented">
+                        <ui:Button name="q-0" text="Low" class="seg" />
+                        <ui:Button name="q-1" text="Medium" class="seg" />
+                        <ui:Button name="q-2" text="High" class="seg" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Seed &amp; batch" class="card-title" />
+                    <ui:VisualElement class="row">
+                        <ui:IntegerField name="seed-field" value="12345" class="seed-field grow" />
+                        <ui:Button name="btn-seed" text="Apply" class="btn" />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-runall" text="Run All Scenarios (fast)" class="btn btn-accent" />
+                    <ui:Label name="runall-info" text="" class="muted" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- Right dock: live dashboard -->
+        <ui:VisualElement name="right-dock" class="dock right-dock">
+            <ui:VisualElement class="dock-header">
+                <ui:Button name="right-collapse" text="›" class="collapse-btn" />
+                <ui:Label text="LIVE DASHBOARD" class="dock-title" />
+            </ui:VisualElement>
+            <ui:ScrollView name="right-body" class="dock-body">
+                <ui:VisualElement class="card">
+                    <ui:VisualElement class="row space">
+                        <ui:Label name="sim-time" text="T = 0.0 s" class="big-number" />
+                        <ui:Label name="sim-total" text="/ 240 s" class="muted" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="progress"><ui:VisualElement name="time-fill" class="progress-fill" /></ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label name="phase-pill" text="PRECURSOR" class="pill pill-amber" />
+                        <ui:Label name="intensity-pill" text="MEDIUM" class="pill" />
+                        <ui:Label name="state-pill" text="PAUSED" class="pill pill-dim" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Hazards" class="card-title" />
+                    <ui:VisualElement name="hazard-rows" />
+                    <ui:Label name="pyro-heading" text="" class="muted" />
+                    <ui:Label name="warning-status" text="Warning: not issued" class="warning" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Residents" class="card-title" />
+                    <ui:VisualElement class="stat-grid">
+                        <ui:VisualElement class="stat"><ui:Label name="r-total" text="50" class="stat-num" /><ui:Label text="total" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="r-evac" text="0" class="stat-num c-orange" /><ui:Label text="evacuating" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="r-safe" text="0" class="stat-num c-green" /><ui:Label text="safe" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="r-stranded" text="0" class="stat-num c-red" /><ui:Label text="stranded" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="r-remaining" text="50" class="stat-num c-blue" /><ui:Label text="remaining" class="stat-lbl" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="resident-bar" class="stacked" />
+                    <ui:Label name="evac-time" text="Evacuation completion: —" class="muted" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label name="bld-title" text="Buildings (26)" class="card-title" />
+                    <ui:VisualElement class="stat-grid">
+                        <ui:VisualElement class="stat"><ui:Label name="b-0" text="26" class="stat-num c-text" /><ui:Label text="undamaged" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="b-1" text="0" class="stat-num c-yellow" /><ui:Label text="damaged" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="b-2" text="0" class="stat-num c-orange" /><ui:Label text="severe" class="stat-lbl" /></ui:VisualElement>
+                        <ui:VisualElement class="stat"><ui:Label name="b-3" text="0" class="stat-num c-red" /><ui:Label text="collapsed" class="stat-lbl" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="building-bar" class="stacked" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="card">
+                    <ui:Label text="Evacuated over time" class="card-title" />
+                    <ui:VisualElement name="mini-chart-host" class="chart-host" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- Inspector card (bottom-left, next to the controls dock) -->
+        <ui:VisualElement name="inspector" class="card inspector">
+            <ui:VisualElement class="row space">
+                <ui:Label name="insp-title" text="Building" class="card-title" />
+                <ui:Button name="insp-close" text="×" class="collapse-btn" />
+            </ui:VisualElement>
+            <ui:Label name="insp-sub" text="" class="muted" />
+            <ui:VisualElement name="insp-body" />
+        </ui:VisualElement>
+
+        <!-- Bottom drawer: comparison -->
+        <ui:VisualElement name="drawer" class="drawer">
+            <ui:VisualElement class="row space drawer-header">
+                <ui:Label text="SCENARIO COMPARISON" class="dock-title" />
+                <ui:Label name="cmp-meta" text="" class="muted" />
+                <ui:Button name="drawer-close" text="Close (C)" class="btn btn-ghost" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row drawer-content">
+                <ui:VisualElement name="bar-groups" class="bar-groups" />
+                <ui:VisualElement class="drawer-line">
+                    <ui:Label text="Evacuated over time" class="label-small" />
+                    <ui:VisualElement name="cmp-chart-host" class="chart-host chart-large" />
+                    <ui:VisualElement name="cmp-legend" class="row legend" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="explain" text="" class="explain wrap" />
+        </ui:VisualElement>
+
+        <ui:Label name="toast" text="" class="toast" />
+        <ui:Label name="debug" text="" class="debug" />
+
+        <!-- Help overlay -->
+        <ui:VisualElement name="help" class="overlay">
+            <ui:VisualElement class="help-card">
+                <ui:Label text="VolcanoScope — Controls" class="help-title" />
+                <ui:Label text="Right-drag: orbit   ·   Middle-drag or Shift + right-drag: pan   ·   Scroll: zoom" class="help-line" />
+                <ui:Label text="1 Overview   ·   2 Volcano   ·   3 Town   ·   4 Cutaway side view   ·   R Reset camera" class="help-line" />
+                <ui:Label text="Left-click a building or resident to inspect it" class="help-line" />
+                <ui:Label text="Space Start/Pause   ·   C Comparison drawer   ·   H Hide UI   ·   F1 This help   ·   F3 Debug stats" class="help-line" />
+                <ui:Label text="Pick a scenario, press Start, then use Run All Scenarios (fast) to compare S1 · S2 · S3 under identical conditions." class="help-line muted wrap" />
+                <ui:Button name="help-close" text="Got it" class="btn btn-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
