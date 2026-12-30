@@ -10,6 +10,7 @@ using VolcanoScope.Evacuation;
 using VolcanoScope.Hazards;
 using VolcanoScope.Sim;
 using VolcanoScope.Volcano;
+using VolcanoScope.Audio;
 
 namespace VolcanoScope.UI
 {
@@ -27,6 +28,8 @@ namespace VolcanoScope.UI
         public VolcanoView volcano;
         public AshfallView ashfall;
         public PyroclasticView pyroclastic;
+        public AudioView audioView;
+        Toggle _sound;
         public float refreshHz = 8f;
 
         VisualElement _root, _left, _right, _inspector, _inspBody, _help;
@@ -102,6 +105,8 @@ namespace VolcanoScope.UI
             _viewExt = _root.Q<Button>("view-ext"); _viewCut = _root.Q<Button>("view-cut");
             _viewExt.clicked += () => SetCutaway(false);
             _viewCut.clicked += () => SetCutaway(true);
+            _sound = _root.Q<Toggle>("sound-toggle");
+            _sound.RegisterValueChangedCallback(e => { if (audioView) audioView.SetMuted(!e.newValue); });
             _seed = _root.Q<IntegerField>("seed-field");
             _root.Q<Button>("btn-seed").clicked += () => { sim.SetSeed(_seed.value); picker?.ClearSelection(); SyncControls(); };
             _root.Q<Button>("btn-runall").clicked += RunAll;
@@ -235,6 +240,7 @@ namespace VolcanoScope.UI
             if (kb.cKey.wasPressedThisFrame) { _cmp.Toggle(); _cmp.Refresh(sim); }
             if (kb.f1Key.wasPressedThisFrame) ShowHelp(_help.style.display == DisplayStyle.None);
             if (kb.f3Key.wasPressedThisFrame) ToggleDebug();
+            if (kb.mKey.wasPressedThisFrame && audioView) { audioView.SetMuted(!audioView.Muted); _sound.SetValueWithoutNotify(!audioView.Muted); }
             if (kb.spaceKey.wasPressedThisFrame) { sim.TogglePlay(); SyncControls(); }
             if (kb.escapeKey.wasPressedThisFrame) { ShowHelp(false); picker?.ClearSelection(); }
         }

@@ -15,6 +15,7 @@ using VolcanoScope.Environment;
 using VolcanoScope.Evacuation;
 using VolcanoScope.Hazards;
 using VolcanoScope.Sim;
+using VolcanoScope.Audio;
 using VolcanoScope.UI;
 using VolcanoScope.Volcano;
 
@@ -101,6 +102,7 @@ namespace VolcanoScope.EditorTools
             camData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
             var rig = camGO.AddComponent<CameraRig>();
             rig.SnapTo(CameraPresets.Overview);
+            camGO.AddComponent<AudioListener>();
             var picker = camGO.AddComponent<Picker>();
             picker.cam = cam; picker.rig = rig;
 
@@ -264,6 +266,22 @@ namespace VolcanoScope.EditorTools
             sim.vulnerability = configs.vuln;
             sim.library = lib;
 
+            // ---------------- audio (procedurally synthesised clips in Assets/Audio) ----------------
+            var audioGO = new GameObject("Audio");
+            var audio = audioGO.AddComponent<AudioView>();
+            audio.eruptionRumbleLoop = Clip("eruption_rumble_loop", true);
+            audio.eruptionBlast = Clip("eruption_blast", false);
+            audio.lavaBubblingLoop = Clip("lava_bubbling_loop", true);
+            audio.tremorQuake = Clip("tremor_quake", false);
+            audio.ashWindLoop = Clip("ash_wind_loop", true);
+            audio.pyroclasticRoarLoop = Clip("pyroclastic_roar_loop", true);
+            audio.buildingCollapse = Clip("building_collapse", false);
+            audio.sirenLoop = Clip("siren_loop", true);
+            audio.warningAlert = Clip("warning_alert", false);
+            audio.crowdEvacuationLoop = Clip("crowd_evacuation_loop", true);
+            audio.shelterArrivalChime = Clip("shelter_arrival_chime", false);
+            audio.strandedAlarm = Clip("stranded_alarm", false);
+
             // ---------------- UI ----------------
             var uiGO = new GameObject("UI");
             var doc = uiGO.AddComponent<UIDocument>();
@@ -273,7 +291,7 @@ namespace VolcanoScope.EditorTools
             docSO.ApplyModifiedPropertiesWithoutUndo();
             var ui = uiGO.AddComponent<UIController>();
             ui.sim = sim; ui.rig = rig; ui.cutaway = cut; ui.picker = picker; ui.atmosphere = atmo;
-            ui.buildings = bView; ui.residents = resR; ui.volcano = vView; ui.ashfall = ashView; ui.pyroclastic = pyroView;
+            ui.buildings = bView; ui.residents = resR; ui.volcano = vView; ui.ashfall = ashView; ui.pyroclastic = pyroView; ui.audioView = audio;
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -558,6 +576,23 @@ namespace VolcanoScope.EditorTools
             EditorUtility.SetDirty(profile);
             AssetDatabase.SaveAssets();
             return profile;
+        }
+
+        /// <summary>Loads a generated clip and applies import settings: loops compressed in memory, one-shots decompressed.</summary>
+        static AudioClip Clip(string name, bool loop)
+        {
+            string path = $"Assets/Audio/{name}.wav";
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (importer == null) { Debug.LogWarning($"[VolcanoScope] Missing audio {path} — run Tools/AudioGen/generate_sounds.py"); return null; }
+            var settings = importer.defaultSampleSettings;
+            settings.loadType = loop ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            settings.compressionFormat = AudioCompressionFormat.Vorbis;
+            settings.quality = 0.7f;
+            importer.defaultSampleSettings = settings;
+            importer.forceToMono = true;
+            importer.loadInBackground = loop;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
         }
 
         static PanelSettings BuildPanelSettings()

@@ -43,6 +43,7 @@ To build headless from a terminal (with Unity closed):
 | **C** | Open or close the scenario comparison drawer |
 | **H** | Hide or show the whole UI (for clean screenshots) |
 | **F1** | Show the help overlay |
+| **M** | Mute or unmute sound effects (also the *Sound effects* toggle in the View card) |
 | **F3** | Debug readout (FPS, draw calls, SetPass, triangles, particles, sim time) |
 | Esc | Close help and clear the selection |
 
@@ -76,6 +77,7 @@ UI (UI Toolkit) ──commands──▶ SimulationManager (MonoBehaviour bridge,
 * `Assets/Scripts/Config/`: ScriptableObject wrappers (`EruptionProfile`, `ScenarioConfig`, `VulnerabilityTable`). The assets are in `Assets/ScriptableObjects/`.
 * `Assets/Editor/VolcanoSceneBuilder.cs`: generates the scene.
 * `Assets/Shaders/`: Rock, Ground, Lit (buildings), Lava, RouteLine, Particle, SkyGradient, Outline, plus the shared `VSCommon.hlsl`.
+* `Assets/Audio/`: 12 sound effects synthesised by `Tools/AudioGen/generate_sounds.py` (noise, oscillators and filters, no downloaded audio). Regenerate with `uv run Tools/AudioGen/generate_sounds.py`. `Assets/Scripts/Audio/AudioView.cs` plays them from the sim state.
 * Results are written to `Application.persistentDataPath/results.json` (on macOS: `~/Library/Application Support/DefaultCompany/VolcanoScope/results.json`).
 
 More documents: [DEMO_GUIDE.md](DEMO_GUIDE.md) (a 5-minute presentation script plus viva Q&A), [CG_CONCEPTS.md](CG_CONCEPTS.md) (a map from each graphics concept to its file), and [PROGRESS.md](PROGRESS.md) (status and how each feature was verified).

@@ -35,6 +35,7 @@ Legend: **VERIFIED (how)** or **UNVERIFIED**.
 | Tremors (toast, camera shake, building jitter) | Toast VERIFIED (captures). The shake and jitter code ran without errors, but motion can't be seen in stills, so that part is UNVERIFIED visually |
 | Building damage visuals (cracks, tilt, roof drop, debris, collapse squash, rubble, dust) | Collapse and rubble VERIFIED (`collapsed_inspect.png`). The intermediate animations are UNVERIFIED visually |
 | Residents (instanced, status colours, interpolated movement), routes with chevrons, closed bridge struck out | VERIFIED: captures. Counts match the sim (dashboard values are read from SimState) |
+| Sound effects: 12 procedurally synthesised clips (eruption rumble and blast, lava bubbling, tremor, ash wind, pyroclastic roar, building collapse, civil-defence siren, emergency alert tone, crowd footsteps and murmur, shelter-arrival chime, stranded alarm). Positional loops follow the hazards, one-shots fire on sim events, everything pauses with the sim, mute with M or the toggle | VERIFIED (which sources play, their volumes and positions sampled through every phase in Play Mode; spectra checked offline). The actual sound was **UNVERIFIED by ear**: please listen |
 | Dashboard, comparison drawer (5 bar groups, overlaid line chart, generated explanation), inspector card, help overlay, F3 debug | VERIFIED: captures |
 | Run All Scenarios (fast) + `results.json` | VERIFIED: 337 ms in the Editor, file written to `persistentDataPath` |
 | Runtime seed change rebuilds the town | VERIFIED: `SetSeed(777)` in Play Mode, 26 views rebuilt, no errors |
@@ -49,7 +50,8 @@ Legend: **VERIFIED (how)** or **UNVERIFIED**.
 2. Right-drag to orbit, middle-drag or Shift + right-drag to pan, and scroll to zoom. Confirm the camera can't go underground.
 3. Press 1, 2, 3, 4 and R (the transitions should be eased) and H, C, F1, F3, Space.
 4. Start S1 at 2×. Confirm a screen shake at each "TREMOR" toast.
-5. Left-click a building, then a resident (the small figures on the roads). Confirm the inspector card updates.
+5. Listen: rumble grows in the precursor, a blast at T = 30, then lava and ash ambience, siren plus alert tone at the warning, crowd footsteps while people move, a roar when the pyroclastic flow comes, crashes on collapses. Press M to mute.
+6. Left-click a building, then a resident (the small figures on the roads). Confirm the inspector card updates.
 
 ## Simplifications and deviations (documented per §2.5)
 

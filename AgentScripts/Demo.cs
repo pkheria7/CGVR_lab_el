@@ -54,3 +54,15 @@ public static class Demo2
         return "ok";
     }
 }
+public static class Demo3
+{
+    public static string AudioStatus()
+    {
+        var a = Object.FindFirstObjectByType<VolcanoScope.Audio.AudioView>();
+        var sb = new System.Text.StringBuilder($"T={SimulationManager.Instance.State.Time:0} ");
+        foreach (var s in a.GetComponentsInChildren<AudioSource>())
+            if (s.isPlaying) sb.Append($"{s.name.Replace("Audio_", "")}[{(s.clip ? s.clip.name : "-")} v={s.volume:0.00}] ");
+        sb.Append($" listenerVol={AudioListener.volume:0.00}");
+        return sb.ToString();
+    }
+}
